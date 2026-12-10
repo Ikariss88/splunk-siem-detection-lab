@@ -1,0 +1,4 @@
+`comment("MITRE ATT&CK T1547.001 — Registry Run / RunOnce Key Persistence (Sysmon Event ID 13)")`
+index=sysmon EventCode=13 (TargetObject="*\\CurrentVersion\\Run*" OR TargetObject="*\\CurrentVersion\\RunOnce*") NOT (Image="*\\regedit.exe" OR Image="*\\msiexec.exe")
+| stats count by Computer, User, Image, TargetObject, Details
+| eval risk="HIGH", technique="T1547.001"

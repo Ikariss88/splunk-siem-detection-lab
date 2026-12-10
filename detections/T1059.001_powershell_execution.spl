@@ -1,0 +1,5 @@
+`comment("MITRE ATT&CK T1059.001 — Suspicious PowerShell Execution (Sysmon Event ID 1)")`
+index=sysmon EventCode=1 (CommandLine="*-EncodedCommand*" OR CommandLine="*-enc *" OR CommandLine="*IEX*" OR CommandLine="*Invoke-Expression*" OR CommandLine="*DownloadString*" OR CommandLine="*-NoProfile*-NonI*")
+| stats count by Computer, User, CommandLine, ParentImage
+| where count > 0
+| eval risk="HIGH", technique="T1059.001"

@@ -1,0 +1,6 @@
+`comment("MITRE ATT&CK T1082 — System Discovery Enumeration Commands (Sysmon Event ID 1)")`
+index=sysmon EventCode=1 (CommandLine="*whoami*" OR CommandLine="*net user*" OR CommandLine="*systeminfo*" OR CommandLine="*ipconfig*" OR CommandLine="*net group*" OR CommandLine="*nltest*")
+| bin _time span=5m
+| stats count values(CommandLine) as CommandLines dc(CommandLine) as UniqueCommands by _time, Computer, User
+| where count >= 3
+| eval risk="MEDIUM", technique="T1082"

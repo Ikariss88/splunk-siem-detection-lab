@@ -1,0 +1,6 @@
+`comment("MITRE ATT&CK T1055.001 — Process Injection via CreateRemoteThread (Sysmon Event ID 8)")`
+index=sysmon EventCode=8
+| eval injector=replace(SourceImage,".*\\\\",""), target=replace(TargetImage,".*\\\\","")
+| where injector != target
+| stats count by Computer, SourceImage, TargetImage, StartAddress, StartModule
+| eval risk="CRITICAL", technique="T1055.001"

@@ -1,0 +1,26 @@
+# Secrets & Local Env
+.env
+*.key
+*.pem
+*secret*
+*token*
+*credentials*
+
+# Large VM & Installer Artifacts
+*.iso
+*.vdi
+*.vmdk
+*.ova
+*.ovf
+*.tgz
+*.msi
+*.exe
+*.zip
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.swp
+*.tmp
