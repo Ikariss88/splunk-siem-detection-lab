@@ -15,14 +15,7 @@ A hands-on Detection Engineering & Purple Team lab built on **Splunk Enterprise 
 
 ### Telemetry Flow
 
-```text
-windows10-target (192.168.56.101)
- ├── Microsoft-Windows-Sysmon/Operational (renderXml=true) ──┐
- ├── Security Event Log ─────────────────────────────────────┼──▶ Splunk UF 9.2.1 (:9997) ──▶ splunk-server (192.168.56.102)
- └── System Event Log ───────────────────────────────────────┘                                 ├── index=sysmon (props/transforms XML KV)
-                                                                                               ├── index=wineventlog
-                                                                                               └── 5 Scheduled Alerts (savedsearches.conf)
-```
+![Splunk SIEM Telemetry Flow](./screenshots/telemetry_flow.png)
 
 ---
 
@@ -99,6 +92,13 @@ splunk-siem-detection-lab/
 │   ├── incident_report_T1082.md
 │   └── incident_report_T1547.md
 ├── screenshots/
+│   ├── 01_sysmon_ingestion.png
+│   ├── T1003.001_detection.png
+│   ├── T1055.001_detection.png
+│   ├── T1059.001_detection.png
+│   ├── T1082_detection.png
+│   ├── T1547.001_detection.png
+│   └── telemetry_flow.png
 └── scripts/
     ├── run-atomic-simulations.ps1
     └── setup-windows-endpoint.ps1
